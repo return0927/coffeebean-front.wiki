@@ -20,7 +20,24 @@ const SignUpPage = () => {
     const resp = await fetch(`/login/customer/`, {
       method: 'POST',
       body: ...,
-    };
+    });
+    const data = await data.json();
+
+    if (data.error) { /* handle error */ }
+    else {
+      const { token, firstName, lastName } = data;
+      const tokenString = token.token;
+
+      setLoginData((old) => return {
+        ...old,  // 기존에 갖고 있던 값들 중 아래에서 지정하지 않은 값은 그대로 가져갑니다
+        loggedIn: true,  // 여기부터는 새로운 데이터를 밀어넣습니다
+        token: tokenString,
+        meta: { name: `${firstName} ${lastName}` }
+      });
+    }
+
+
+  };
 
 
   fetchServerData();
